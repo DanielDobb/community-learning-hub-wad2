@@ -1,2 +1,82 @@
-<h1>Community Learning Hub</h1>
-<a href="/courses">View Courses</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Community Learning Hub</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f7fafc; color: #2d3748; line-height: 1.6; }
+        .container { max-width: 1000px; margin: auto; }
+        
+        /* Navigation Bar (Matches Courses Page) */
+        .nav { background: #fff; padding: 15px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { margin-right: 20px; text-decoration: none; color: #4a5568; font-weight: 600; }
+        .nav-links a:hover { color: #3182ce; }
+
+        /* Hero Section */
+        .hero { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid #3182ce; margin-bottom: 30px; }
+        .hero h1 { color: #2b6cb0; font-size: 2.5rem; margin-top: 0; }
+        .hero p { font-size: 1.1rem; color: #4a5568; max-width: 700px; margin: 0 auto 20px auto; }
+        
+        .btn-primary { display: inline-block; background-color: #3182ce; color: white; padding: 12px 25px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.1rem; transition: background 0.2s; }
+        .btn-primary:hover { background-color: #2b6cb0; }
+
+        /* Info Layout */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .info-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .info-card h2 { color: #2d3748; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav">
+            <div><strong>Community Learning Hub</strong></div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/courses">Courses</a>
+                {{#user}}
+                    <a href="/user/dashboard">Dashboard</a>
+                    <a href="/user/logout">Logout</a>
+                {{/user}}
+                {{^user}}
+                    <a href="/login">Login / Register</a>
+                {{/user}}
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Welcome to Your Learning Hub</h1>
+            <p>Empowering adults in our community through accessible, engaging short courses. Whether you want to boost your digital skills, learn a new language, or explore your creative side, we have a place for you.</p>
+            <a href="/courses" class="btn-primary">Browse Our Courses</a>
+        </div>
+
+        <!-- Overview & Location Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h2>What We Offer</h2>
+                <p>We believe that learning is a lifelong journey. Our community-led courses are designed to be practical, fun, and sociable.</p>
+                <ul>
+                    <li><strong>Digital Skills:</strong> Gain confidence online.</li>
+                    <li><strong>Languages:</strong> Conversational tasters.</li>
+                    <li><strong>Creative Arts:</strong> Painting, pottery, and writing.</li>
+                    <li><strong>Wellness:</strong> Yoga and mindfulness classes.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h2>Find Us</h2>
+                <p>All of our classes are held in the newly renovated community center. We have fully accessible classrooms, an art studio, and a modern IT lab.</p>
+                <p><strong>Address:</strong><br>
+                The Community Center<br>
+                124 Learning Lane<br>
+                Bridge of Weir, PA11 3HR</p>
+                <p><strong>Contact:</strong><br>
+                Email: hello@communityhub.example.com<br>
+                Phone: 01505 555 123</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

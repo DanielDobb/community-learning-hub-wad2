@@ -1,2 +1,89 @@
-<h1>Courses</h1>
-{{#courses}}<div><h2>{{name}}</h2><p>{{description}}</p><p>£{{price}}</p></div>{{/courses}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Community Learning Hub</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f7fafc; color: #2d3748; }
+        .container { max-width: 1000px; margin: auto; }
+        
+        /* Navigation Bar */
+        .nav { background: #fff; padding: 15px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { margin-right: 20px; text-decoration: none; color: #4a5568; font-weight: 600; }
+        .nav-links a:hover { color: #3182ce; }
+        
+        /* CSS Grid for Courses */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Individual Course Card */
+        .course-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid #3182ce; display: flex; flex-direction: column; }
+        .course-title { color: #2b6cb0; margin-top: 0; font-size: 1.25rem; }
+        .course-desc { font-size: 0.95rem; color: #4a5568; flex-grow: 1; }
+        .course-meta { background: #edf2f7; padding: 10px; border-radius: 6px; font-size: 0.85rem; margin: 15px 0; }
+        .course-meta p { margin: 5px 0; }
+        .course-price { font-size: 1.1rem; font-weight: bold; color: #2f855a; margin-bottom: 15px; }
+        
+        /* Buttons */
+        .btn-enrol { background-color: #3182ce; color: white; padding: 10px; width: 100%; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background 0.2s; }
+        .btn-enrol:hover { background-color: #2b6cb0; }
+        .login-prompt { text-align: center; font-size: 0.9rem; color: #718096; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <div><strong>Community Learning Hub</strong></div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/courses">Courses</a>
+                {{#user}}
+                    <a href="/user/dashboard">Dashboard</a>
+                    <a href="/user/logout">Logout</a>
+                {{/user}}
+                {{^user}}
+                    <a href="/login">Login / Register</a>
+                {{/user}}
+            </div>
+        </div>
+
+        <h1 style="text-align: center; margin-bottom: 30px;">Available Courses</h1>
+
+        <div class="courses-grid">
+            {{#courses}}
+            <div class="course-card">
+                <h2 class="course-title">{{name}}</h2>
+                <p class="course-desc">{{description}}</p>
+                
+                <div class="course-meta">
+                    <p><strong>Sessions:</strong> {{sessions}} ({{duration}})</p>
+                    <p><strong>Dates:</strong> {{dates}}</p>
+                    <p><strong>Time:</strong> {{times}}</p>
+                    <p><strong>Location:</strong> {{location}}</p>
+                </div>
+                
+                <div class="course-price">{{price}}</div>
+                
+                {{#user}}
+                    <form action="/user/enrol" method="POST">
+                        <input type="hidden" name="courseId" value="{{_id}}">
+                        <button type="submit" class="btn-enrol">Enrol Now</button>
+                    </form>
+                {{/user}}
+                {{^user}}
+                    <p class="login-prompt"><em><a href="/login" style="color: #3182ce;">Log in</a> to enrol</em></p>
+                {{/user}}
+            </div>
+            {{/courses}}
+        </div>
+        
+        {{^courses}}
+            <p style="text-align: center;">No courses are currently available.</p>
+        {{/courses}}
+    </div>
+</body>
+</html>

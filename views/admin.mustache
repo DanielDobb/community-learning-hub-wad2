@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Community Learning Hub</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f7fafc; color: #2d3748; }
+        .container { max-width: 1000px; margin: auto; }
+        
+        /* Navigation (Matches other pages) */
+        .nav { background: #fff; padding: 15px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { margin-right: 20px; text-decoration: none; color: #4a5568; font-weight: 600; }
+        .nav-links a:hover { color: #3182ce; }
+
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-top: 4px solid #e2e8f0; }
+        .card-title { color: #2d3748; margin-top: 0; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; }
+        
+        /* Form Styling */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full-width { grid-column: span 2; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 0.9rem; }
+        input, textarea { padding: 10px; border: 1px solid #cbd5e0; border-radius: 4px; font-family: inherit; }
+        .btn-add { background-color: #38a169; color: white; padding: 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 15px; width: 100%; }
+        .btn-add:hover { background-color: #2f855a; }
+
+        /* Course List Styling */
+        .course-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #edf2f7; }
+        .course-item:last-child { border-bottom: none; }
+        .course-stats { font-size: 0.9rem; color: #718096; }
+        .badge { background-color: #ebf8ff; color: #3182ce; padding: 4px 8px; border-radius: 12px; font-weight: bold; font-size: 0.8rem; }
+        .btn-delete { background-color: #e53e3e; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-delete:hover { background-color: #c53030; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav">
+            <div><strong>Admin Control Panel</strong></div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/courses">View Live Site</a>
+                <a href="/user/logout">Logout</a>
+            </div>
+        </div>
+
+        <h1>Administrator Dashboard</h1>
+
+        <!-- Add New Course Form -->
+        <div class="card" style="border-top-color: #38a169;">
+            <h2 class="card-title">Add New Course</h2>
+            <form action="/admin/add-course" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Course Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price (e.g., Free, £40)</label>
+                        <input type="text" id="price" name="price" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessions">Number of Sessions</label>
+                        <input type="number" id="sessions" name="sessions" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration per session</label>
+                        <input type="text" id="duration" name="duration" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dates">Dates</label>
+                        <input type="text" id="dates" name="dates" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="times">Times</label>
+                        <input type="text" id="times" name="times" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add">Save Course to Database</button>
+            </form>
+        </div>
+
+        <!-- Manage Existing Courses -->
+        <div class="card" style="border-top-color: #3182ce;">
+            <h2 class="card-title">Manage Active Courses</h2>
+            
+            {{#courses}}
+            <div class="course-item">
+                <div>
+                    <h3 style="margin: 0 0 5px 0;">{{name}}</h3>
+                    <div class="course-stats">
+                        <span>{{dates}}</span> | 
+                        <span class="badge">{{bookings}} Enrolment(s)</span>
+                    </div>
+                </div>
+                <form action="/admin/delete-course" method="POST" onsubmit="return confirm('Are you sure you want to delete this course?');">
+                    <input type="hidden" name="id" value="{{_id}}">
+                    <button type="submit" class="btn-delete">Delete</button>
+                </form>
+            </div>
+            {{/courses}}
+
+            {{^courses}}
+            <p>No courses currently in the database.</p>
+            {{/courses}}
+        </div>
+    </div>
+    <!-- NEW: Manage Users Section -->
+        <div class="card" style="border-top-color: #805ad5; margin-top: 30px;">
+            <h2 class="card-title">Manage Users</h2>
+            
+            <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #edf2f7;">
+                        <th style="padding: 10px;">Username</th>
+                        <th style="padding: 10px;">Role</th>
+                        <th style="padding: 10px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#users}}
+                    <tr style="border-bottom: 1px solid #edf2f7;">
+                        <td style="padding: 10px;">{{username}}</td>
+                        <td style="padding: 10px;">
+                            <span class="badge" style="background-color: {{#role}}#ebf8ff{{/role}}; color: #3182ce;">{{role}}</span>
+                        </td>
+                        <td style="padding: 10px; display: flex; gap: 10px;">
+                            <!-- Make Admin Button -->
+                            <form action="/admin/make-admin" method="POST">
+                                <input type="hidden" name="id" value="{{_id}}">
+                                <button type="submit" style="background-color: #805ad5; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Make Admin</button>
+                            </form>
+                            <!-- Delete User Button -->
+                            <form action="/admin/delete-user" method="POST" onsubmit="return confirm('Delete this user?');">
+                                <input type="hidden" name="id" value="{{_id}}">
+                                <button type="submit" style="background-color: #e53e3e; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/users}}
+                </tbody>
+            </table>
+        </div>
+</body>
+</html>
